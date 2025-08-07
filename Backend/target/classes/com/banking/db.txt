@@ -1,0 +1,59 @@
+CREATE TABLE if not exists customer (
+    customerId INT AUTO_INCREMENT PRIMARY KEY,
+    name VARCHAR(50) NOT NULL,
+    dob bigint NOT NULL,
+    password VARCHAR(255) NOT NULL,
+    address VARCHAR(255),
+    mobileNumber VARCHAR(50) NOT NULL unique,
+    age INT NOT NULL,
+    role INT NOT NULL DEFAULT 1
+);
+
+CREATE TABLE if not exists branch (
+    branchId INT AUTO_INCREMENT PRIMARY KEY,
+    location VARCHAR(100) NOT NULL
+);
+
+CREATE TABLE BankDetail (
+    bankDetailId INT AUTO_INCREMENT PRIMARY KEY,
+    customerId INT NOT NULL,
+    accountNumber BIGINT UNIQUE NOT NULL,
+    branchId INT NOT NULL,
+    accountStatus INT NOT NULL,
+    accountType INT NOT NULL,
+    balance INT DEFAULT 10000,
+    tpin INT NOT NULL,
+
+    FOREIGN KEY (customerId) REFERENCES Customer(customerId) ON DELETE CASCADE
+);
+
+CREATE TABLE if not exists Kyc (
+    kycId INT AUTO_INCREMENT PRIMARY KEY,
+    customerId INT NOT NULL UNIQUE,
+    aadhaarNumber BIGINT NOT NULL UNIQUE,
+    panNumber VARCHAR(20) NOT NULL UNIQUE,
+    kycVerified BOOLEAN DEFAULT TRUE,
+
+    FOREIGN KEY (customerId) REFERENCES Customer(customerId) ON DELETE CASCADE
+);
+
+CREATE TABLE if not exists PasswordHistory (
+    passwordHistoryId INT AUTO_INCREMENT PRIMARY KEY,
+    customerId INT NOT NULL,
+    password VARCHAR(255) NOT NULL,
+    updated_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
+
+    FOREIGN KEY (customerId) REFERENCES Customer(customerId) ON DELETE CASCADE
+);
+
+CREATE TABLE if not exists Transaction (
+    transactionId INT AUTO_INCREMENT PRIMARY KEY,
+    fromCustomerId INT DEFAULT 0,
+    toCustomerId INT DEFAULT 0,
+    amount INT NOT NULL,
+    transactionType INT NOT NULL,
+    operationalFee INT DEFAULT 0,
+    maintenanceFee INT DEFAULT 0,
+    balance INT NOT NULL,
+    time TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+);
